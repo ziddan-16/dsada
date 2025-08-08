@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Statistics - VacciTrack
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Leaflet CSS -->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-gray-900 text-white">
+  <!-- Navbar -->
+  <header class="flex justify-between items-center p-6">
+   <div class="text-xl font-bold">
+    VacciTrack
+   </div>
+   <nav class="space-x-6">
+    <a class="relative text-white hover:text-blue-400 hover:scale-110 hover:text-xl transition-all duration-200 underline-offset-4 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-400 hover:after:w-full after:transition-all after:duration-300" href="index.html">
+     Home
+    </a>
+    <a class="relative text-white hover:text-blue-400 hover:scale-110 hover:text-xl transition-all duration-200 underline-offset-4 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-400 hover:after:w-full after:transition-all after:duration-300" href="statistics.html">
+     Statistics
+    </a>
+    <a class="relative text-white hover:text-blue-400 hover:scale-110 hover:text-xl transition-all duration-200 underline-offset-4 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-400 hover:after:w-full after:transition-all after:duration-300" href="contact.html">
+     Contact
+    </a>
+    <a class="relative text-white hover:text-blue-400 hover:scale-110 hover:text-xl transition-all duration-200 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-400 hover:after:w-full after:transition-all after:duration-300" href="vaccine.html">
+     Vaccine
+    </a>
+    <a class="relative text-white hover:text-blue-400 hover:scale-110 hover:text-xl transition-all duration-200 underline-offset-4 after:absolute after:left-0 after:bottom-0 after:w-0 after:h-0.5 after:bg-blue-400 hover:after:w-full after:transition-all after:duration-300" href="#">
+     Admin Login
+    </a>
+   </nav>
+   <button class="p-2 rounded-full hover:bg-gray-800 transition-all duration-200">
+    🌙
+   </button>
+  </header>
+  <!-- Statistics Section -->
+  <section class="px-6 md:px-20 py-20">
+   <h1 class="text-4xl font-bold text-center mb-10">
+    Vaccination Statistics
+   </h1>
+   <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-gray-800 p-6 rounded-lg shadow hover:scale-105 transition-transform duration-300">
+     <h2 class="text-2xl font-bold mb-2">
+      Total Vaccinated
+     </h2>
+     <p class="text-blue-400 text-3xl font-semibold">
+      12,45,678
+     </p>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-lg shadow hover:scale-105 transition-transform duration-300">
+     <h2 class="text-2xl font-bold mb-2">
+      Partially Vaccinated
+     </h2>
+     <p class="text-yellow-400 text-3xl font-semibold">
+      4,78,910
+     </p>
+    </div>
+    <div class="bg-gray-800 p-6 rounded-lg shadow hover:scale-105 transition-transform duration-300">
+     <h2 class="text-2xl font-bold mb-2">
+      Unvaccinated
+     </h2>
+     <p class="text-red-400 text-3xl font-semibold">
+      1,23,456
+     </p>
+    </div>
+   </div>
+  </section>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js">
+  </script>
+  <!-- Chart Section -->
+  <section class="px-6 md:px-20 py-20">
+   <h1 class="text-4xl font-bold text-center mb-10">
+    State-wise Vaccination Overview
+   </h1>
+   <!-- Graph -->
+   <div class="max-w-4xl mx-auto bg-gray-800 p-6 rounded-xl shadow-xl">
+    <canvas class="w-full h-96" id="vaccineChart">
+    </canvas>
+   </div>
+  </section>
+  <!-- Chart.js Script -->
+  <script>
+   const ctx = document.getElementById("vaccineChart").getContext("2d");
+      const vaccineChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [
+            "Maharashtra",
+            "Kerala",
+            "Delhi",
+            "Karnataka",
+            "Tamil Nadu",
+          ],
+          datasets: [
+            {
+              label: "Vaccinated",
+              data: [5000000, 3000000, 2000000, 3500000, 3200000],
+              backgroundColor: "#3b82f6",
+            },
+            {
+              label: "Partially Vaccinated",
+              data: [2000000, 1500000, 1000000, 1700000, 1600000],
+              backgroundColor: "#facc15",
+            },
+            {
+              label: "Unvaccinated",
+              data: [1000000, 800000, 600000, 700000, 500000],
+              backgroundColor: "#ef4444",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: "Vaccination Status by State",
+              color: "white",
+              font: { size: 20 },
+            },
+            legend: {
+              labels: { color: "white" },
+            },
+          },
+          scales: {
+            x: {
+              ticks: { color: "white" },
+              grid: { color: "#444" },
+            },
+            y: {
+              ticks: { color: "white" },
+              grid: { color: "#444" },
+            },
+          },
+        },
+      });
+  </script>
+  <!-- Leaflet JS + Heatmap plugin CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js">
+  </script>
+  <!-- Heatmap Section -->
+  <section class="px-6 md:px-20 py-20">
+   <h2 class="text-3xl font-bold text-center mb-6">
+    Vaccination Heatmap of Chennai Zones
+   </h2>
+   <div class="w-full h-[500px] rounded-xl shadow-xl" id="indiaMap">
+   </div>
+  </section>
+  <!-- Heatmap Script -->
+  <script>
+   const map = L.map("indiaMap").setView([13.0827, 80.2707], 15);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+
+      // Vaccinated zones with intensity (0 to 1)
+      const vaccinatedZones = [
+        [13.0827, 80.2707, 0.9],
+        [13.075, 80.26, 0.7],
+        [13.09, 80.28, 0.85],
+        [13.1, 80.29, 0.6],
+      ];
+
+      // Unvaccinated zones with intensity (0 to 1)
+      const unvaccinatedZones = [
+        [13.07, 80.25, 0.8],
+        [13.065, 80.26, 0.7],
+        [13.06, 80.255, 0.9],
+      ];
+
+      // Blue gradient heatmap for vaccinated zones
+      const vaccinatedHeat = L.heatLayer(vaccinatedZones, {
+  radius: 60,
+  blur: 20,
+  maxZoom: 17,
+  gradient: {
+    0.1: "#0077b6",
+    0.3: "#023e8a",
+    0.6: "#011f33",
+    1.0: "#010f1c",
+  },
+}).addTo(map);
+
+const unvaccinatedHeat = L.heatLayer(unvaccinatedZones, {
+  radius: 60,
+  blur: 20,
+  maxZoom: 17,
+  gradient: {
+    0.1: "#f97316",
+    0.3: "#c2410c",
+    0.6: "#7c2d12",
+    1.0: "#4b1d0f",
+  },
+}).addTo(map);
+
+      // Layer control to toggle heatmaps
+      L.control
+        .layers({}, {
+          "Vaccinated Zones": vaccinatedHeat,
+          "Unvaccinated Zones": unvaccinatedHeat,
+        })
+        .addTo(map);
+  </script>
+  <!-- Footer -->
+  <footer class="px-6 md:px-20 py-10 border-t border-gray-700 text-gray-400 text-center">
+   © 2025 VacciTrack
+  </footer>
+  <!-- Floating Chat Assistant -->
+  <div id="vaccine-assistant" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+   <button onclick="toggleBot()" style="padding: 12px 16px; background-color: #0077ff; color: white; border-radius: 50%; border: none; box-shadow: 0 4px 8px rgba(0,0,0,0.2); font-size: 20px;">
+    💬
+   </button>
+  </div>
+  <iframe id="chatbot-frame" src="chatbot.html" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 380px; height: 550px; border: none; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 9999;">
+  </iframe>
+  <script>
+   function toggleBot() {
+    const frame = document.getElementById("chatbot-frame");
+    frame.style.display = frame.style.display === "none" ? "block" : "none";
+  }
+  </script>
+ </body>
+</html>
